@@ -1,0 +1,17 @@
+<app-tab-group
+(tabSelected)="getSelectedTab($event)"
+[(selectedIndex)]="selectedIndex"
+>
+<!-- (selectedIndexChange)="selectedIndexChange($event)" -->
+  @for (tab of tabs(); track tab; let i = $index) {
+
+    <app-tab [label]="tab.label" [disabled]="false" >{{tab.content}}</app-tab>
+  }
+</app-tab-group>
+
+<div>
+  <button (click)="addTab()">Add Tab</button>
+  <button (click)="removeTab()">Remove Tab</button>
+</div>
+
+

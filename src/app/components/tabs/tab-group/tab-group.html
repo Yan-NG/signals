@@ -1,0 +1,13 @@
+<div class="tab-group__header" >
+  @for(tab of tabs(); track tab; let i = $index) {
+    <div class="header__tab"
+    [class.active]="selectedIndex()===i"
+    [class.disabled]="tab.disabled()"
+    (click)="selectTab(i)" >
+      <div>{{tab.label()}}</div>
+    </div>
+  }
+</div>
+<div class="tab-group__content">
+  <ng-content/>
+</div>
